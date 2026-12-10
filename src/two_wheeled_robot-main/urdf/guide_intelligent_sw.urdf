@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="Guide_Intelligent">
+  <link name="base_footprint" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.01038 0.33285 0.019653" rpy="0 0 0" />
+      <mass value="7.01" />
+      <inertia ixx="0.037866" ixy="1.4807E-05" ixz="6.9549E-06" iyy="0.072578" iyz="-0.00068194" izz="0.042096" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0125 -0.0155 0.35" rpy="0 0 0" />
+      <geometry>
+        <box size="0.425 0.497 0.22" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wheel_link">
+    <inertial>
+      <origin xyz="-2.5051E-05 -0.0041952 1.7346E-05" rpy="0 0 0" />
+      <mass value="0.61733" />
+      <inertia ixx="0.001104" ixy="-1.5303E-07" ixz="-1.0012E-07" iyy="0.0020793" iyz="1.0392E-07" izz="0.0011039" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/left_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/left_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <origin xyz="0.22792 -0.067178 0.25053" rpy="0 0 -1.5708" />
+    <parent link="base_link" />
+    <child link="left_wheel_link" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="right_wheel_link">
+    <inertial>
+      <origin xyz="2.5051E-05 0.0041952 1.7346E-05" rpy="0 0 0" />
+      <mass value="0.61733" />
+      <inertia ixx="0.001104" ixy="-1.5303E-07" ixz="1.0012E-07" iyy="0.0020793" iyz="-1.0392E-07" izz="0.0011039" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/right_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/right_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <origin xyz="-0.25308 -0.067178 0.25053" rpy="0 0 -1.5708" />
+    <parent link="base_link" />
+    <child link="right_wheel_link" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="caster_fork_link">
+    <inertial>
+      <origin xyz="-0.0051297 -0.00017745 -0.02229" rpy="0 0 0" />
+      <mass value="0.013175" />
+      <inertia ixx="2.1222E-06" ixy="6.4375E-08" ixz="-4.4079E-07" iyy="2.3768E-06" iyz="1.0534E-07" izz="2.5867E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/caster_fork_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89804 0.89804 0.89804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/caster_fork_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="caster_fork_joint" type="continuous">
+    <origin xyz="-0.012579 0.18282 0.22308" rpy="0 0 -1.5708" />
+    <parent link="base_link" />
+    <child link="caster_fork_link" />
+    <axis xyz="0 0 -1" />
+  </joint>
+  <link name="caster_wheel_link">
+    <inertial>
+      <origin xyz="-0.0039638 -0.015809 0" rpy="0 0 0" />
+      <mass value="0.036014" />
+      <inertia ixx="6.6189E-06" ixy="9.7064E-07" ixz="2.0878E-21" iyy="1.0247E-05" iyz="8.0769E-22" izz="6.3755E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/caster_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/caster_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="caster_wheel_joint" type="continuous">
+    <origin xyz="-0.018442 0.021427 -0.048118" rpy="0 0 0" />
+    <parent link="caster_fork_link" />
+    <child link="caster_wheel_link" />
+    <axis xyz="-0.24321 -0.96997 0" />
+  </joint>
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="-9.5016E-05 1.0981E-05 -0.0054299" rpy="0 0 0" />
+      <mass value="0.040378" />
+      <inertia ixx="7.6887E-06" ixy="9.9275E-08" ixz="-5.2608E-08" iyy="7.6167E-06" iyz="5.5983E-09" izz="8.2849E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/lidar_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://two_wheeled_robot/meshes/guide_robot_sw/lidar_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="-0.011986 -0.067589 0.46023" rpy="0 0 -1.5708" />
+    <parent link="base_link" />
+    <child link="lidar_link" />
+  </joint>
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="-0.023092 -1.3774E-06 -0.008486" rpy="0 0 0" />
+      <mass value="0.11831" />
+      <inertia ixx="4.1828E-05" ixy="-1.4183E-09" ixz="5.8434E-07" iyy="1.9586E-05" iyz="-1.2332E-09" izz="5.2029E-05" />
+    </inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="-0.012579 -0.22798 0.39403" rpy="0 0 -1.5708" />
+    <parent link="base_link" />
+    <child link="camera_link" />
+  </joint>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 1.57079632679" />
+  </joint>
+  <gazebo>
+    <plugin name="guide_diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <update_rate>30</update_rate>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.481</wheel_separation>
+      <wheel_diameter>0.286</wheel_diameter>
+      <max_wheel_torque>10.0</max_wheel_torque>
+      <max_wheel_acceleration>2.0</max_wheel_acceleration>
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>false</publish_wheel_tf>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin name="guide_joint_states" filename="libgazebo_ros_joint_state_publisher.so">
+      <update_rate>30</update_rate>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+      <joint_name>caster_fork_joint</joint_name>
+      <joint_name>caster_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+  <gazebo reference="lidar_link">
+    <sensor name="guide_laser" type="ray">
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <visualize>false</visualize>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>12.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="guide_lidar_ros" filename="libgazebo_ros_ray_sensor.so">
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>lidar_link</frame_name>
+        <ros>
+          <remapping>~/out:=scan</remapping>
+        </ros>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <gazebo reference="camera_link">
+    <sensor name="guide_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.1</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="guide_camera_ros" filename="libgazebo_ros_camera.so">
+        <camera_name>guide_camera</camera_name>
+        <frame_name>camera_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+</robot>

@@ -1,0 +1,24 @@
+services:
+  robot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: guide_robot
+
+    network_mode: host
+
+    environment:
+      DISPLAY: ${DISPLAY}
+      QT_X11_NO_MITSHM: "1"
+
+    volumes:
+      - ./:/root/robot_ws
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+
+    working_dir: /root/robot_ws
+
+    stdin_open: true
+    tty: true
+
+    command: bash
