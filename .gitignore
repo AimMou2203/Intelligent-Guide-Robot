@@ -6,3 +6,16 @@ __pycache__/
 *.pyc
 .vscode/
 .env
+
+# ROS 2 generated files
+build/
+install/
+log/
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Backup files
+*backup*.py
+*before_joints*.py

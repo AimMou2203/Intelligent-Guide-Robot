@@ -1,0 +1,164 @@
+<robot name="URDF_Robot_Guide">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0215588255638086 0.00223340230401981 0.109323490486794" rpy="0 0 0" />
+      <mass value="7.01003009609691" />
+      <inertia ixx="0.0420957200011845" ixy="6.9548581137283E-06" ixz="-0.000681940029139549" iyy="0.0378663816788397" iyz="1.48074224418878E-05" izz="0.0725778272234138" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Lidar_Link">
+    <inertial>
+      <origin xyz="-0.000095013 0.000010984 -0.01122623" rpy="0 0 0" />
+      <mass value="0.040378" />
+      <inertia ixx="7.6887E-06" ixy="9.9275E-08" ixz="-5.2608E-08" iyy="7.6167E-06" iyz="5.5983E-09" izz="8.2849E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Lidar_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Lidar_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Lidar_Joint" type="fixed">
+    <origin xyz="0.06949380 0.00062768 0.24249623" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Lidar_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="Left_Wheel_Link">
+    <inertial>
+      <origin xyz="-2.5051E-05 -0.017195 1.7346E-05" rpy="0 0 0" />
+      <mass value="0.61733" />
+      <inertia ixx="0.001104" ixy="-1.5303E-07" ixz="-1.0012E-07" iyy="0.0020793" iyz="1.0392E-07" izz="0.0011039" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0.019 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Left_Wheel_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.019 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Left_Wheel_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Left_Wheel_Joint" type="continuous">
+    <origin xyz="0.069083 0.25353 0.027" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Left_Wheel_Link" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="Right_Wheel_Link">
+    <inertial>
+      <origin xyz="2.5051E-05 0.017195 1.7346E-05" rpy="0 0 0" />
+      <mass value="0.61733" />
+      <inertia ixx="0.001104" ixy="-1.5303E-07" ixz="1.0012E-07" iyy="0.0020793" iyz="-1.0392E-07" izz="0.0011039" />
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.019 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Right_Wheel_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.019 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Right_Wheel_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Right_Wheel_Joint" type="continuous">
+    <origin xyz="0.069083 -0.25347 0.027" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Right_Wheel_Link" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="Caster_Fork_Link">
+    <inertial>
+      <origin xyz="0.0046901 0.0020826 -0.010676" rpy="0 0 0" />
+      <mass value="0.013175" />
+      <inertia ixx="2.1131E-06" ixy="-4.1922E-08" ixz="4.482E-07" iyy="2.3858E-06" iyz="6.7136E-08" izz="2.5867E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Caster_Fork_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89804 0.89804 0.89804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Caster_Fork_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Caster_Fork_Joint" type="continuous">
+    <origin xyz="-0.18092 3.4301E-05 -0.012062" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Caster_Fork_Link" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="Caster_Wheel_Link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.036014" />
+      <inertia ixx="6.4529E-06" ixy="-5.5905E-07" ixz="-1.2201E-21" iyy="1.0413E-05" iyz="4.9093E-21" izz="6.3755E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Caster_Wheel_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_guide_description/meshes/Caster_Wheel_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Caster_Wheel_Joint" type="continuous">
+    <origin xyz="0.02288 0.0031682 -0.036504" rpy="0 0 0" />
+    <parent link="Caster_Fork_Link" />
+    <child link="Caster_Wheel_Link" />
+    <axis xyz="-0.13717 0.99055 0" />
+  </joint>
+</robot>
